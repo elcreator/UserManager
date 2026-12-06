@@ -74,8 +74,8 @@ class UserHashLogin extends UserLogin
             EvolutionCMS()->invokeEvent('OnManagerLogin', array(
                 'userid' => $this->user->getKey(),
                 'username' => $this->user->username,
-                'userpassword' => $this->userData['password'],
-                'rememberme' => $this->userData['rememberme']
+                'userpassword' => $this->userData['password'] ?? '',
+                'rememberme' => $this->userData['rememberme'] ?? false
             ));
         }
         $this->user->cachepwd = '';
