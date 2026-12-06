@@ -284,7 +284,7 @@ class UserLogin implements UserServiceInterface
 
         EvolutionCMS()->cleanupExpiredLocks();
         EvolutionCMS()->cleanupMultipleActiveUsers();
-        if (!(class_exists('EvoSessionProxy', false) && \EvoSessionProxy::disabled())) {
+        if (!$this->sessionDisabled()) {
             $this->writeSession();
         }
         // successful login so reset fail count and update key values
@@ -303,6 +303,19 @@ class UserLogin implements UserServiceInterface
         $i = 0;
 
 
+    }
+
+    /**
+     * Whether the core runs without a visitor session. EvoSessionProxy::disabled() exists from
+     * Evolution CMS 3.5.9 (it keeps the manager session); older cores only have NO_SESSION.
+     */
+    protected function sessionDisabled(): bool
+    {
+        if (class_exists('EvoSessionProxy', false) && method_exists('EvoSessionProxy', 'disabled')) {
+            return \EvoSessionProxy::disabled();
+        }
+
+        return defined('NO_SESSION');
     }
 
     public function writeSession()
